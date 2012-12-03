@@ -15,8 +15,8 @@
 
 ## Фронт-енд
 
-* [HTML и CSS](wiki/HTML-and-CSS-Notes.md)
-* [JavaScript](wiki/JavaScript-Notes.md)
+* [HTML и CSS](wiki/HTML-and-CSS-Notes)
+* [JavaScript](wiki/JavaScript-Notes)
 
 ## Стандарты кодирования
 
