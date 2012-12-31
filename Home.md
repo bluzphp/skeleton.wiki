@@ -4,7 +4,7 @@
 
 Системные:
 * [acl](wiki/Module-Acl) - раздача прав по ролям
-* [cache](wiki/Module-Cache) - просмотр статистика memcached и сброс кеша
+* [cache](wiki/Module-Cache) - просмотр статистики memcached и сброс кеша
 * [system](wiki/Module-System) - системные утилиты
 * [tests](wiki/Module-Tests) - различные тестовые модули, подборка best practice
 
