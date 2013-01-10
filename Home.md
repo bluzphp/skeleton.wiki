@@ -10,6 +10,7 @@
 
 Функциональные:
 * [comments](wiki/Module-Comments) - комментарии
+* [media](wiki/Module-Media) - медиа-контент
 * [pages](wiki/Module-Pages) - статические страницы
 * [users](wiki/Module-Users) - управление пользователями
 
