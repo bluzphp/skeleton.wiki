@@ -1,11 +1,13 @@
 ## Описание
 В системе используется Twitter Bootstrap, который позволяет достаточно быстро разрабатывать прототипы интерфейсов, идеально подходит для интерфейсов панели администратора.
 
+Так же в системе используется RequireJS для организации AMD
+
 ## Настройки
 Глобальных настроек нет
 
 ## Использование
-В довесок к Twiter Boostrap в системе есть еще пару хаков:
+В довесок к Twiter Boostrap и RequireJS в системе есть еще пару хаков:
 
 * ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут, можно совмещать с классом `ajax`
 * ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest:
@@ -66,6 +68,7 @@ return
 function() use ($view) {
     /** @var View $view */
     $view->callback = 'callback_function_name'; // call custom function
+    $view->callback = 'bluz.validate.notices';  // call function by AMD
 }
 ```
 
