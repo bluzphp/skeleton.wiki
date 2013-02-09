@@ -12,6 +12,7 @@
 * [categories](wiki/Module-Categories) - категории
 * [comments](wiki/Module-Comments) - комментарии
 * [media](wiki/Module-Media) - медиа-контент
+* [options](wiki/Module-Options) - произвольныые настройки
 * [pages](wiki/Module-Pages) - статические страницы
 * [users](wiki/Module-Users) - управление пользователями
 
