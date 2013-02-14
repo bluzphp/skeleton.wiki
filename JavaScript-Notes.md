@@ -22,6 +22,10 @@
 * элемент с классом `modal` открывает модальный диалог, контент которого в формате HTML будет доставлен посредством XMLHttpRequest
 
 
+* автоматическая инициализация [Tooltips](http://twitter.github.com/bootstrap/javascript.html#tooltips) для элементов с классом `bluz-tooltip`
+* просмотр картинок для ссылок с классом `bluz-preview`, где `href` указывает на полноразмерную картинку
+* просмотр картинок для `img` с классом `bluz-preview`, где `data-preview` указывает на полноразмерную картинку
+
 ```
 <a class="ajax" href="/get">Click Me!</a>
 <a class="confirm" href="/delete" data-id="42" data-confirm="Are you sure?">Click Me!</a>
