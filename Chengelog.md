@@ -1,4 +1,4 @@
-Critical changes:
+Critical changes
 
 ### 2013 May
 * Rename class Auth\AbstractEntity to Auth\AbstractRowEntity
