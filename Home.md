@@ -24,7 +24,7 @@
 ## Отладка
 Для включения режима отладки необходимо добавить куку `debug` используя закладки из модуля [system](wiki/Module-System), либо следующие ссылки:
 
-* [Bluz Debug ON](javascript:(function(){document.cookie='debug=1;path=/;';window.location.reload();})())
+* [Bluz Debug ON]("javascript:(function(){document.cookie='debug=1;path=/;';window.location.reload();})()")
 
 ## Стандарты кодирования
 
