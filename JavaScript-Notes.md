@@ -47,6 +47,19 @@ function() use ($view) {
 }
 ```
 
+Для обработки магических `ajax` вызовов мы можем повесить обработчики на события `ajax.success` и/или `ajax.error`:
+
+```
+$('a.ajax')
+.on('ajax.success', function(event, data, textStatus, jqXHR){
+    console.log(event);
+    console.log(data)
+})
+.on('ajax.error', function(event, jqXHR, textStatus, errorThrown){
+    console.log(event);
+});
+```
+
 Как и при работе с обычными контроллерами, мы можем использовать пакет Messages:
 
 ```
