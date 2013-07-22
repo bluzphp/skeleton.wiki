@@ -106,11 +106,15 @@ function() {
 }
 ```
 
+### RESTful
+
 Так же есть возможность указать каким образом будут отправлены данные на сервер (имеется ввиду HTTP метод передачи):
 
 ```
 <a href="/delete" class="ajax confirm" data-id="42" data-method="DELETE" title="Are you sure?">Click Me!</a>
 ```
+
+### Bootstrap плагины
 
 * автоматическая инициализация [Tooltips](http://twitter.github.com/bootstrap/javascript.html#tooltips) для элементов с классом `bluz-tooltip`
 * просмотр картинок для ссылок с классом `bluz-preview`, где `href` указывает на полноразмерную картинку
