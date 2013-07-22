@@ -79,10 +79,12 @@ function() use ($view) {
 return
 function() use ($view) {
     /** @var View $view */
-    $view->callback = 'callback_function_name'; // call custom function
+    $view->callback = 'callback_function_name'; // call custom global function
     $view->callback = 'bluz.validate.notices';  // call function by AMD
 }
 ```
+> Данный функционал следует применять чуть чаще, чем никогда, так что если он вам понадобился, значит вы что-то делаете не так, или пропустили абзац чуть выше, где были описаны обработчики событий для магических вызовов `ajax` 
+
 
 Или даже перезагрузить текущую страницу:
 
