@@ -33,4 +33,6 @@ https://github.com/php-fig/fig-standards/tree/master/accepted
 
 * Добавить datepicker - http://www.eyecon.ro/bootstrap-datepicker/
 * Добавить colorpicker - http://www.eyecon.ro/bootstrap-colorpicker/
+* Добавить bootbox - http://bootboxjs.com/
+* Добавить notify - https://github.com/goodybag/bootstrap-notify
 * Добавить File Uploader - http://blueimp.github.com/jQuery-File-Upload/
