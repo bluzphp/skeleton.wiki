@@ -9,8 +9,8 @@
 * [tests](wiki/Module-Tests) - различные тестовые модули, подборка best practice
 
 Функциональные:
-* [categories](wiki/Module-Categories) - категории
-* [comments](wiki/Module-Comments) - комментарии
+* [categories](wiki/Module-Categories) - категории `UNDER CONSTRUCTION`
+* [comments](wiki/Module-Comments) - комментарии `UNDER CONSTRUCTION`
 * [media](wiki/Module-Media) - медиа-контент
 * [options](wiki/Module-Options) - произвольныые настройки
 * [pages](wiki/Module-Pages) - статические страницы
