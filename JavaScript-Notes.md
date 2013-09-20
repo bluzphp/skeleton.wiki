@@ -7,35 +7,91 @@
 Глобальных настроек нет
 
 ## Использование
-В довесок к Twiter Boostrap и RequireJS в системе есть еще пару хаков:
+В довесок к Twiter Boostrap и RequireJS в системе есть еще несколько полезных вещей, о которых стоит помнить.
 
-* ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут, можно совмещать с классом `ajax`
-* ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest:
-  * в довесок к URL будут собраны все данные из `data` (т.е. `data-id="2"` эквивалентно `?id=2`)
-  * можно указать метод доставки, используя атрибут `data-ajax-method`, по умолчанию - POST
-  * можно указать тип ожидаемых данных - `data-ajax-type`, по умолчанию - JSON
-* форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в action URL
-  * можно указать метод доставки используя атрибут `method`, по умолчанию - GET
-  * можно указать тип ожидаемых данных - `data-ajax-type`, по умолчанию - JSON
-* элемент с классом `load` подгружает HTML контент со страницы указанной в атрибуте `href` или `data-ajax-source` в элемент по селектору указанному в атрибуте `data-ajax-target`
-  * можно указать метод доставки - `data-ajax-method`
-* элемент с классом `modal` открывает модальный диалог, контент которого в формате HTML будет доставлен посредством XMLHttpRequest
+### Confirm диалог
+Ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут:
+```
+<a class="confirm" href="/cache/clean" data-confirm="Are you sure?">Clean cache!</a>
+```
+
+### AJAX ссылки
+Ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest:
+```
+<a class="ajax" href="/ping">Click Me!</a>
+```
+
+Так же существуют следующие возможности:
+* добавить данные для передачи на заданный URL используя `data` атрибуты (т.е. `data-id="2"` эквивалентно `?id=2`)
+* указать метод доставки, используя атрибут `data-ajax-method`, по умолчанию - POST
+* указать тип ожидаемых данных - `data-ajax-type`, по умолчанию - JSON
+* совместить с классом "confirm"
+
+События:
+* `ajax.bluz.success` - при удачном завершении AJAX запроса
+* `ajax.bluz.error` - при ошибке в AJAX запросе
 
 ```
-<a class="ajax" href="/get">Click Me!</a>
-<a class="confirm" href="/delete" data-id="42" data-confirm="Are you sure?">Click Me!</a>
-<a class="ajax confirm" href="/delete" data-id="42">Click Me!</a>
+<a id="ping" class="ajax confirm" href="/ping">Click Me!</a>
+<script>
+$('#ping')
+  .on('ajax.bluz.success', funciton() { console.log("OK") })
+  .on('ajax.bluz.error', funciton() { console.log("KO") });
+</script>
+```
 
-<a class="dialog" href="/dialog">Click Me!</a>
+### Ajax формы
+Форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в action URL:
 
-<div class="load" data-source="/get/five" data-ajax-target="#load">
-   <div id="load">...</load>
-</div>
-
+```
 <form class="ajax" action="/save/" method="post">
    ...
 </form>
 ```
+
+Опции:
+* указать метод доставки используя атрибут `method`, по умолчанию - GET
+* указать тип ожидаемых данных - `data-ajax-type`, по умолчанию - JSON
+
+События:
+* `ajax.bluz.success` - при удачном завершении AJAX запроса
+* `ajax.bluz.error` - при ошибке в AJAX запросе
+* `form.bluz.success` - при удачной отправки формы
+* `form.bluz.error` - при ошибке в отправке формы (вернулся ответ в котором есть `errors`), это возможно  при проверке данных
+
+### Загрузка HTML AJAX'ом
+
+Клик по элементу с классом `load` подгружает HTML контент со страницы указанной в атрибуте `href` или `data-ajax-source` в элемент по селектору указанному в атрибуте `data-ajax-target` (обязательный атрибут):
+
+```
+<button class="load" data-source="/get/five" data-ajax-target="#load">Five!</button>
+<div id="load">...</load>
+```
+
+Опции:
+* указать метод доставки - `data-ajax-method`
+
+События:
+* `ajax.bluz.success` - при удачном завершении AJAX запроса
+* `ajax.bluz.error` - при ошибке в AJAX запросе
+
+### Модальный диалог
+Элемент с классом `dialog` открывает [модальный диалог](http://getbootstrap.com/javascript/#modals), контент которого в формате HTML будет доставлен посредством XMLHttpRequest:
+
+```
+<a class="dialog" href="/dialog">Click Me!</a>
+```
+
+Опции:
+* указать метод доставки - `data-ajax-method`
+
+События:
+* `ajax.bluz.success` - при удачном завершении AJAX запроса
+* `ajax.bluz.error` - при ошибке в AJAX запросе
+* `shown.bluz.modal` - при наступлении события `shown.bs.modal` у созданного модального окна
+* `hidden.bluz.modal` - при наступлении события `hidden.bs.modal` у созданного модального окна
+
+### Серверная часть
 
 Со стороны сервера передача данных не требует от нас чего-либо экстраординарного:
 
@@ -46,22 +102,15 @@ function() use ($view) {
     $view->test = 123;
 }
 ```
+
+Ответ будет содержать JSON объект:
+```
+{"test":123}
+```
+
 > Стоит предостеречь разработчиков при создании универсального контроллера для обычных и `XMLHTTPRequest` - не стоит в таких контроллерах закидывать информацию во view as is. Приведу пример - вы закидываете `$view->user = $userObject` - в HTML вы контролируете какие поля отображаете пользователям, а используя этот же код для ajax - нет.
 
-Для обработки магических `ajax` вызовов мы можем повесить обработчики на события `ajax.success` и/или `ajax.error`:
-
-```
-$('a.ajax')
-.on('ajax.success', function(event, data, textStatus, jqXHR){
-    console.log(event);
-    console.log(data)
-})
-.on('ajax.error', function(event, jqXHR, textStatus, errorThrown){
-    console.log(event);
-});
-```
-
-Как и при работе с обычными контроллерами, мы можем использовать пакет Messages:
+Как и при работе с обычными контроллерами, мы можем использовать пакет [Messages](https://github.com/bluzphp/framework/wiki/Messages):
 
 ```
 <?php
@@ -73,8 +122,12 @@ function() use ($view) {
 }
 ```
 
-Можно принудительно перезагрузить текущую страницу:
+В данном случае в ответ сервера будут добавлен заголовок `Bluz-Notify` и все сообщения в JSON формате:
+```
+Bluz-Notify: {"error":["Error Text"],"success":["Success Text"],"notice":["Notice Text","Method POST"]}
+```
 
+Можно принудительно перезагрузить текущую страницу:
 ```
 <?php
 return
@@ -82,9 +135,12 @@ function() {
     $this->reload():
 }
 ```
+За это будет отвечать заголовок `Bluz-Reload`:
+```
+Bluz-Reload: true
+```
 
 Или отправить куда-нибудь:
-
 ```
 <?php
 return
@@ -92,13 +148,9 @@ function() {
     $this->redirect("http://google.com"):
 }
 ```
-
-### RESTful
-
-Так же есть возможность указать каким образом будут отправлены данные на сервер (имеется ввиду HTTP метод передачи):
-
+Заголовок `Bluz-Redirect`:
 ```
-<a href="/delete" class="ajax confirm" data-id="42" data-method="DELETE" title="Are you sure?">Click Me!</a>
+Bluz-Redirect: http://google.com
 ```
 
 ### Bootstrap плагины
@@ -112,9 +164,7 @@ function() {
 ```
 
 ## Размышления
-Все ajax запросы отправляются посредством POST, необходимо добавить обработку `data` параметра `data-ajax-method`.
-Так же надо бы предусмотреть удобное добавление кастомного обработчика ответа сервера, опять идём к `data` - `data-ajax-callback`
-Ещё есть мысль перевесить управление с классов на `data-spy` (по аналогии с Twitter Bootstrap)? Но тут я вижу сразу два недостатка, которые есть в самом Bootstrap:
+Есть мысль перевесить управление с классов на `data-spy` (по аналогии с Twitter Bootstrap)? Но тут я вижу сразу два недостатка, которые есть в самом Bootstrap:
 * обработчики вешаются независимо на data-spy[scroll] и data-spy[affix]
 * нет возможности использовать их одновременно для одного элемента
 
