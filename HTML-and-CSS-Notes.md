@@ -8,8 +8,6 @@
 В довесок к bootstrap стилям присутствуют следующие "быстрые" стили:
 
 ```
-.left { float:left }
-.right { float:right }
 .clear { clear:both }
 .empty { height:0 }
 
