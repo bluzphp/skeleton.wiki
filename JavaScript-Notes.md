@@ -10,9 +10,9 @@
 В довесок к Twiter Boostrap и RequireJS в системе есть еще несколько полезных вещей, о которых стоит помнить.
 
 ### Confirm диалог
-Ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут:
+Ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут (либо сообщение по умолчанию `Are you sure?`):
 ```
-<a class="confirm" href="/cache/clean" data-confirm="Are you sure?">Clean cache!</a>
+<a class="confirm" href="/cache/clean" data-confirm="Are you want clean the cache?">Clean cache!</a>
 ```
 
 ### AJAX ссылки
@@ -40,9 +40,8 @@ $('#ping')
 </script>
 ```
 
-### Ajax формы
-Форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в action URL:
-
+### AJAX формы
+Форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в `action` URL:
 ```
 <form class="ajax" action="/save/" method="post">
    ...
@@ -69,6 +68,7 @@ $('#ping')
 ```
 
 Опции:
+* добавить данные для передачи на заданный URL используя `data` атрибуты
 * указать метод доставки - `data-ajax-method`
 
 События:
@@ -83,6 +83,7 @@ $('#ping')
 ```
 
 Опции:
+* добавить данные для передачи на заданный URL используя `data` атрибуты
 * указать метод доставки - `data-ajax-method`
 
 События:
