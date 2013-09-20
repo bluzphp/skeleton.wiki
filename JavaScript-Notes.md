@@ -85,6 +85,7 @@ $('#ping')
 Опции:
 * добавить данные для передачи на заданный URL используя `data` атрибуты
 * указать метод доставки - `data-ajax-method`
+* задать стиль модального окна - `data-modal-style`
 
 События:
 * `ajax.bluz.success` - при удачном завершении AJAX запроса
@@ -92,7 +93,29 @@ $('#ping')
 * `shown.bluz.modal` - при наступлении события `shown.bs.modal` у созданного модального окна
 * `hidden.bluz.modal` - при наступлении события `hidden.bs.modal` у созданного модального окна
 
-### Серверная часть
+### Подсказки
+Автоматическая инициализация [Tooltips](http://getbootstrap.com/javascript/#tooltips) для элементов с классом `bluz-tooltip`:
+
+```
+<a href="#" class="bluz-tooltip" data-toggle="tooltip" title="User Role">Username</a>
+```
+
+### Предпросмотр картинок
+Для ссылок с классом `bluz-preview`, где `href` указывает на полноразмерную картинку реализован просмотр картинок:
+
+```
+<a href="/uploads/123.jpg" class="thumbnail bluz-preview">
+   <img src="/uploads/123-small.jpg" class="img-polaroid"/>
+</a>
+```
+
+Для картинок для `img` с классом `bluz-preview`, где `data-preview` указывает на полноразмерную картинку:
+
+```
+<img src="/uploads/123-small.jpg" class="img-polaroid bluz-preview" data-preview="/uploads/123.jpg"/>
+```
+
+## Серверная часть
 
 Со стороны сервера передача данных не требует от нас чего-либо экстраординарного:
 
@@ -152,16 +175,6 @@ function() {
 Заголовок `Bluz-Redirect`:
 ```
 Bluz-Redirect: http://google.com
-```
-
-### Bootstrap плагины
-
-* автоматическая инициализация [Tooltips](http://twitter.github.com/bootstrap/javascript.html#tooltips) для элементов с классом `bluz-tooltip`
-* просмотр картинок для ссылок с классом `bluz-preview`, где `href` указывает на полноразмерную картинку
-* просмотр картинок для `img` с классом `bluz-preview`, где `data-preview` указывает на полноразмерную картинку
-
-```
-<a href="#" class="bluz-tooltip" data-toggle="tooltip" title="User Role">Username</a>
 ```
 
 ## Размышления
