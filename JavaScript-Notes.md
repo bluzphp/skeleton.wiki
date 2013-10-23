@@ -35,8 +35,8 @@
 <a id="ping" class="ajax confirm" href="/ping">Click Me!</a>
 <script>
 $('#ping')
-  .on('ajax.bluz.success', funciton() { console.log("OK") })
-  .on('ajax.bluz.error', funciton() { console.log("KO") });
+  .on('ajax.bluz.success', function() { console.log("OK") })
+  .on('ajax.bluz.error', function() { console.log("KO") });
 </script>
 ```
 
