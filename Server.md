@@ -5,23 +5,23 @@
 Для запуска сервера вы можете использовать готовый скрипт `/bin/server.sh`:
 
 ```
-./server.sh
+./bin/server.sh
 ```
 
 Указать параметры хоста:
 
 ```
-./server.sh -h localhost:8000
+./bin/server.sh -h localhost:8000
 ```
 
 Можно переключиться на необходимый `ENVIRONMENT`:
 
 ```
-./server.sh -e dev
+./bin/server.sh -e dev
 ```
 
 Так же можно включить `DEBUG` режим принудительно:
 
 ```
-./server.sh -d
+./bin/server.sh -d
 ```
