@@ -12,7 +12,7 @@
 * [categories](wiki/Module-Categories) - категории `UNDER CONSTRUCTION`
 * [comments](wiki/Module-Comments) - комментарии `UNDER CONSTRUCTION`
 * [media](wiki/Module-Media) - медиа-контент
-* [options](wiki/Module-Options) - произвольныые настройки
+* [options](wiki/Module-Options) - произвольные настройки
 * [pages](wiki/Module-Pages) - статические страницы
 * [users](wiki/Module-Users) - управление пользователями
 
