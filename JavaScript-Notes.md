@@ -28,15 +28,15 @@
 * совместить с классом "confirm"
 
 События:
-* `ajax.bluz.success` - при удачном завершении AJAX запроса
-* `ajax.bluz.error` - при ошибке в AJAX запросе
+* `success.ajax.bluz.` - при удачном завершении AJAX запроса
+* `error.ajax.bluz` - при ошибке в AJAX запросе
 
 ```
 <a id="ping" class="ajax confirm" href="/ping">Click Me!</a>
 <script>
 $('#ping')
-  .on('ajax.bluz.success', function() { console.log("OK") })
-  .on('ajax.bluz.error', function() { console.log("KO") });
+  .on('success.ajax.bluz', function() { console.log("OK") })
+  .on('error.ajax.bluz', function() { console.log("KO") });
 </script>
 ```
 
@@ -53,10 +53,10 @@ $('#ping')
 * указать тип ожидаемых данных - `data-ajax-type`, по умолчанию - JSON
 
 События:
-* `ajax.bluz.success` - при удачном завершении AJAX запроса
-* `ajax.bluz.error` - при ошибке в AJAX запросе
-* `form.bluz.success` - при удачной отправки формы
-* `form.bluz.error` - при ошибке в отправке формы (вернулся ответ в котором есть `errors`), это возможно  при проверке данных
+* `success.ajax.bluz.` - при удачном завершении AJAX запроса
+* `error.ajax.bluz` - при ошибке в AJAX запросе
+* `success.form.bluz` - при удачной отправки формы
+* `error.form.bluz` - при ошибке в отправке формы (вернулся ответ в котором есть `errors`), это возможно  при проверке данных
 
 ### Загрузка HTML AJAX'ом
 
@@ -72,8 +72,8 @@ $('#ping')
 * указать метод доставки - `data-ajax-method`
 
 События:
-* `ajax.bluz.success` - при удачном завершении AJAX запроса
-* `ajax.bluz.error` - при ошибке в AJAX запросе
+* `success.ajax.bluz` - при удачном завершении AJAX запроса
+* `error.ajax.bluz` - при ошибке в AJAX запросе
 
 ### Модальный диалог
 Элемент с классом `dialog` открывает [модальный диалог](http://getbootstrap.com/javascript/#modals), контент которого в формате HTML будет доставлен посредством XMLHttpRequest:
@@ -88,8 +88,8 @@ $('#ping')
 * задать стиль модального окна - `data-modal-style`
 
 События:
-* `ajax.bluz.success` - при удачном завершении AJAX запроса
-* `ajax.bluz.error` - при ошибке в AJAX запросе
+* `success.ajax.bluz` - при удачном завершении AJAX запроса
+* `error.ajax.bluz` - при ошибке в AJAX запросе
 * `shown.bluz.modal` - при наступлении события `shown.bs.modal` у созданного модального окна
 * `hidden.bluz.modal` - при наступлении события `hidden.bs.modal` у созданного модального окна
 
