@@ -28,8 +28,8 @@ users
 * при именование полей следует использовать CamelCase нотацию для того, чтобы у нас не было конфликтов со стандартами кодирования в PHP
 * для обозначения связанных полей следует использовать единственное число: `pages.userId` -> `users.id`
 
-* для хранения даты создания следует создать поле ``created` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP` 
-* для хранения даты последней правки следует создать поле ``updated` timestamp NULL DEFAULT NULL`
+* для хранения даты создания следует создать поле `created timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP` 
+* для хранения даты последней правки следует создать поле `updated timestamp NULL DEFAULT NULL`
 
 ### Именование внешних связей
 
