@@ -16,6 +16,10 @@
 * [pages](wiki/Module-Pages) - статические страницы
 * [users](wiki/Module-Users) - управление пользователями
 
+## База данных
+* [Db Standards](wiki/Database-Standards)
+* [Db Notes](wiki/Database-Notes)
+
 ## Фронт-енд
 
 * [HTML и CSS](wiki/HTML-and-CSS-Notes)
