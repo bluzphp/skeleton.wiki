@@ -65,7 +65,7 @@ mklink /D /path/to/web path/to/public
 3. В Project type выбираем Composer project;
 4. Проверяем, что переключатель установлен напротив Download composer.phar from getcomposer.org, в поле поиска вводим bluzphp/skeleton, выбираем пакет в окне Available packages, нажимаем OK;
 5. Скачается файл composer.phar, начнутся подтягиваться зависимости.
-6. Переходим к [установке БД](https://github.com/bluzphp/skeleton/wiki/_preview#%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9-%D1%88%D0%B0%D0%B3)
+6. Переходим к [установке БД](https://github.com/bluzphp/skeleton/wiki#%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9-%D1%88%D0%B0%D0%B3)
 
 ## Модули
 
