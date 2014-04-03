@@ -1,8 +1,71 @@
 ## Установка
 
-### Linux
+Для работы Bluz требуется PHP версии 5.4 и выше, MySQL версии 5.4 и выше (пожалуйста, проверьте [требования](https://github.com/bluzphp/skeleton/wiki/Requirements))
 
-### Windows
+### С помощью composer
+
+Скачайте `composer.phar`, это просто:
+```
+curl -s https://getcomposer.org/installer | php
+```
+
+Запустите команду `create-project` (замените `%path%` ;):
+```
+php composer.phar create-project bluzphp/skeleton %path% --stability=dev
+```
+
+### С помощью репозитория
+
+Скачайте проект Bluz из репозитория GitHub:
+```
+git clone git://github.com/bluzphp/skeleton.git %path%
+```
+
+Скачайте файл `composer.phar` в папку проекта:
+```
+cd %path%
+curl -s https://getcomposer.org/installer | php
+```
+
+Установите зависимости composer с помощью команды:
+```
+php composer.phar install
+```
+
+### Последний шаг
+
+Импортируйте структуру базы данных из файла `structure.ddl` (во избежание "Error Code: 1071!" по умолчанию используется движок InnoDB).
+Импортируйте данные из `dump.sql`
+
+Вставьте свои данные в конфигурационный файл `/path/to/application/configs/app.dev.php` (настройки для окружения разработчиков)
+
+Запустите внутренний PHP web-server (Linux):
+```
+/path/to/bin/server.sh -e dev
+```
+
+Либо создайте символическую ссылку на корневой каталог сервера (требуется настройка FollowSymlinks):
+* Linux
+```
+ln -s /path/to/public /path/to/web
+```
+* Win
+```
+mklink /D /path/to/web path/to/public
+```
+
+### Быстрая установка с помощью PhpStorm
+
+Для установки понадобится какая-либо сборка веб-сервера (для Windows) и PhpStorm.
+
+Создаем проект в PhpStorm:
+
+1. File -> New project;
+2. Указываем имя и расположение проекта;
+3. В Project type выбираем Composer project;
+4. Проверяем, что переключатель установлен напротив Download composer.phar from getcomposer.org, в поле поиска вводим bluzphp/skeleton, выбираем пакет в окне Available packages, нажимаем OK;
+5. Скачается файл composer.phar, начнутся подтягиваться зависимости.
+6. Переходим к [установке БД](https://github.com/bluzphp/skeleton/wiki/_preview#%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9-%D1%88%D0%B0%D0%B3)
 
 ## Модули
 
