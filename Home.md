@@ -38,9 +38,9 @@ php composer.phar install
 
 Создаем проект в PhpStorm:
 
-1. File -> New project;
+1. _File _-> _New project_;
 2. Указываем имя и расположение проекта;
-3. В Project type выбираем Composer project;
+3. В _Project type_ выбираем _Composer project_;
 4. Проверяем, что переключатель установлен напротив Download composer.phar from getcomposer.org, в поле поиска вводим bluzphp/skeleton, выбираем пакет в окне Available packages, нажимаем OK;
 5. Скачается файл composer.phar, начнутся подтягиваться зависимости.
 
