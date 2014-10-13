@@ -5,7 +5,7 @@
 ### С помощью composer
 
 Скачайте `composer.phar`, это просто:
-```bash
+```
 curl -s https://getcomposer.org/installer | php
 ```
 
