@@ -38,7 +38,7 @@ php composer.phar install
 
 Создаем проект в PhpStorm:
 
-1. _File _-> _New project_;
+1. _File_ -> _New project_;
 2. Указываем имя и расположение проекта;
 3. В _Project type_ выбираем _Composer project_;
 4. Проверяем, что переключатель установлен напротив Download composer.phar from getcomposer.org, в поле поиска вводим bluzphp/skeleton, выбираем пакет в окне Available packages, нажимаем OK;
@@ -49,19 +49,24 @@ php composer.phar install
 Импортируйте структуру базы данных из файла `structure.ddl` (во избежание "Error Code: 1071!" по умолчанию используется движок InnoDB).
 Импортируйте данные из `dump.sql`
 
-Вставьте свои данные в конфигурационный файл `/path/to/application/configs/app.dev.php` (настройки для окружения разработчиков)
+Вставьте свои данные в конфигурационные файлы `/path/to/application/configs/dev/*.php` (настройки для окружения разработчиков, подробнее читайте в описании пакета [Config](https://github.com/bluzphp/framework/wiki/Config))
 
 Запустите внутренний PHP web-server (Linux):
 ```
 /path/to/bin/server.sh -e dev
 ```
 
-Либо создайте символическую ссылку на корневой каталог сервера (требуется настройка FollowSymlinks):
-* Linux
+> Список поддерживаемых флагов:  
+>  -h - параметр для запуска сервера в формате `host:port`, по умолчанию `localhost:8000`  
+>  -e - окружение, по умолчанию `production`  
+>  -d - режим отладки  
+
+Либо создайте символическую ссылку на корневой каталог сервера (требуется настройка `FollowSymlinks`):
+Для Linux:
 ```
 ln -s /path/to/public /path/to/web
 ```
-* Win
+Для Windows:
 ```
 mklink /D /path/to/web path/to/public
 ```
