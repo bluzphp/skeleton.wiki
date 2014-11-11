@@ -51,7 +51,7 @@ php composer.phar install
 
 Вставьте свои данные в конфигурационные файлы `/path/to/application/configs/dev/*.php` (настройки для окружения разработчиков, подробнее читайте в описании пакета [Config](https://github.com/bluzphp/framework/wiki/Config))
 
-Запустите внутренний PHP web-server (Linux):
+Запустите внутренний PHP web-server (подробнее в статье [Server](Server)):
 ```
 /path/to/bin/server.sh -e dev
 ```
