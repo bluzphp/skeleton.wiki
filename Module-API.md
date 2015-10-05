@@ -29,7 +29,7 @@ modules/api/controllers
 
 Авторизация пользователя осуществляется по _token_
 
-## Типичный флоу использования следующий
+## Типичный пример использования
 * создаем REST controller, например для модуля pages 
 ```
 modules/api/controllers/pages.php
