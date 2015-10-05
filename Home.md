@@ -36,7 +36,7 @@ php composer.phar install
 
 Для установки понадобится какая-либо сборка веб-сервера (для Windows) и PhpStorm.
 
-Создаем проект в PhpStorm:
+Создаем проект в PHPStorm:
 
 1. _File_ -> _New project_;
 2. Указываем имя и расположение проекта;
