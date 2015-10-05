@@ -1,6 +1,6 @@
 ## Установка
 
-Для работы Bluz требуется PHP версии 5.4 и выше, MySQL версии 5.4 и выше (пожалуйста, проверьте [требования](https://github.com/bluzphp/skeleton/wiki/Requirements))
+Для работы Bluz требуется PHP версии 5.6 и выше, MySQL версии 5.4 и выше (пожалуйста, проверьте [требования](https://github.com/bluzphp/skeleton/wiki/Requirements))
 
 ### С помощью composer
 
