@@ -1,5 +1,5 @@
 ## PHP
-Version 5.4.3 and later. Required follows extensions:
+Version 5.6 and later. Required follows extensions:
 * PDO 
 
 ## MySQL
