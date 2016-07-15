@@ -117,13 +117,13 @@ $('#ping')
 
 ## Серверная часть
 
-Со стороны сервера передача данных не требует от нас чего-либо экстраординарного:
+Со стороны сервера передача данных не требует от нас чего-либо экстраординарного, просто назначаем переменные в шаблон:
 
 ```
 <?php
 return
-function() use ($view) {
-    $view->test = 123;
+function() {
+    $this->assign('test', 123);
 }
 ```
 
@@ -139,7 +139,7 @@ function() use ($view) {
 ```
 <?php
 return
-function() use ($view) {
+function() {
     $this->getMessages()->addNotice('Notice Text');
     $this->getMessages()->addSuccess('Success Text');
     $this->getMessages()->addError('Error Text');
