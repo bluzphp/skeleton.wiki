@@ -157,9 +157,8 @@ Bluz-Notify: {"error":["Error Text"],"success":["Success Text"],"notice":["Notic
 Можно принудительно перезагрузить текущую страницу:
 ```php
 <?php
-return
-function() {
-    $this->reload():
+return function() {
+    Response::reload():
 }
 ```
 За это будет отвечать заголовок `Bluz-Redirect`:
@@ -168,11 +167,10 @@ Bluz-Redirect: http://my.current.location
 ```
 
 Или отправить куда-нибудь:
-```
+```php
 <?php
-return
-function() {
-    $this->redirect("http://google.com"):
+return function() {
+    Response::redirect("http://google.com"):
 }
 ```
 Заголовок `Bluz-Redirect`:
@@ -187,20 +185,20 @@ Bluz-Redirect: http://google.com
 
 Думаю было бы правильно, чтобы был следующий функционал (где-то должен быть уже реализован, нутром чую), начну с HTML:
 
-```
+```html
 <div data-helper="ajax confirm"></div>
 ```
 
 Далее должна быть регистрация хэлперов в JavaScript:
 
-```
+```js
 $.helper.register('ajax', { 'click': function(element){/*click logic*/} } );
 $.helper.register('confirm', { 'click': function(element){/*click logic*/} } );
 ```
 
 И собственно инициализация обработчика:
 
-```
+```js
 $(body).on('click.bluz.helper', '[data-bluz-helper]', function(){
     var helpers = $(this).data('bluz-helper').split(' ');
     var chain = null;
