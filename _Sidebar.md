@@ -14,8 +14,6 @@ Modules
 — [Options](Module-Options)  
 — [Pages](Module-Pages)  
 — [System](Module-System)   
-— [Tests](Module-Tests) 
-— [Twitter](Module-Twitter) 
-— [Users](Module-Users)
-
-
+— [Tests](Module-Tests)   
+— [Twitter](Module-Twitter)   
+— [Users](Module-Users)   
