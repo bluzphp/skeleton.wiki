@@ -1,9 +1,10 @@
-[HTML-and-CSS-Notes](HTML and CSS)  
-[JavaScript-Notes](JavaScript-Notes)  
 [Database standards](Database-standards)  
-[Database structure](Database-notes)  
 [Requirements](Requirements)  
 [Server](Server)  
+Notes  
+— [HTML and CSS](HTML-and-CSS-Notes)  
+— [JavaScript](JavaScript-Notes)  
+— [Database](Database-notes)  
 Modules  
 — [ACL](Module-Acl)  
 — [API](Module-API)  
