@@ -11,13 +11,13 @@
 
 ### Confirm dialog
 Ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут (либо сообщение по умолчанию `Are you sure?`):
-```
+```html
 <a class="confirm" href="/cache/clean" data-confirm="Are you want clean the cache?">Clean cache!</a>
 ```
 
 ### AJAX links
 Ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest:
-```
+```html
 <a class="ajax" href="/ping">Click Me!</a>
 ```
 
@@ -28,10 +28,10 @@
 * совместить с классом "confirm"
 
 События:
-* `success.ajax.bluz.` - при удачном завершении AJAX запроса
+* `success.ajax.bluz` - при удачном завершении AJAX запроса
 * `error.ajax.bluz` - при ошибке в AJAX запросе
 
-```
+```html
 <a id="ping" class="ajax confirm" href="/ping">Click Me!</a>
 <script>
 $('#ping')
@@ -42,7 +42,7 @@ $('#ping')
 
 ### AJAX form
 Форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в `action` URL:
-```
+```html
 <form class="ajax" action="/save/" method="post">
    ...
 </form>
@@ -53,7 +53,7 @@ $('#ping')
 * указать тип ожидаемых данных - `data-ajax-type`, по умолчанию - JSON
 
 События:
-* `success.ajax.bluz.` - при удачном завершении AJAX запроса
+* `success.ajax.bluz` - при удачном завершении AJAX запроса
 * `error.ajax.bluz` - при ошибке в AJAX запросе
 * `success.form.bluz` - при удачной отправки формы
 * `error.form.bluz` - при ошибке в отправке формы (вернулся ответ в котором есть `errors`), это возможно  при проверке данных
@@ -62,7 +62,7 @@ $('#ping')
 
 Клик по элементу с классом `load` подгружает HTML контент со страницы указанной в атрибуте `href` или `data-ajax-source` в элемент по селектору указанному в атрибуте `data-ajax-target` (обязательный атрибут):
 
-```
+```html
 <button class="load" data-source="/get/five" data-ajax-target="#load">Five!</button>
 <div id="load">...</load>
 ```
