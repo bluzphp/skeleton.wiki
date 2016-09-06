@@ -79,10 +79,10 @@ $('#ping')
 * `success.ajax.bluz` - при удачном завершении AJAX запроса
 * `error.ajax.bluz` - при ошибке в AJAX запросе
 
-### Модальный диалог
+### Modal dialog
 Элемент с классом `dialog` открывает [модальный диалог](http://getbootstrap.com/javascript/#modals), контент которого в формате HTML будет доставлен посредством XMLHttpRequest:
 
-```
+```html
 <a class="dialog" href="/dialog">Click Me!</a>
 ```
 
@@ -100,14 +100,14 @@ $('#ping')
 ### Tooltips
 Автоматическая инициализация [Tooltips](http://getbootstrap.com/javascript/#tooltips) для элементов с классом `bluz-tooltip`:
 
-```
+```html
 <a href="#" class="bluz-tooltip" data-toggle="tooltip" title="User Role">Username</a>
 ```
 
-### Предпросмотр картинок
+### Image Preview
 Для ссылок с классом `bluz-preview`, где `href` указывает на полноразмерную картинку реализован просмотр картинок:
 
-```
+```html
 <a href="/uploads/123.jpg" class="thumbnail bluz-preview">
    <img src="/uploads/123-small.jpg" class="img-polaroid"/>
 </a>
@@ -115,7 +115,7 @@ $('#ping')
 
 Для картинок для `img` с классом `bluz-preview`, где `data-preview` указывает на полноразмерную картинку:
 
-```
+```html
 <img src="/uploads/123-small.jpg" class="img-polaroid bluz-preview" data-preview="/uploads/123.jpg"/>
 ```
 
@@ -123,10 +123,9 @@ $('#ping')
 
 Со стороны сервера передача данных не требует от нас чего-либо экстраординарного, просто назначаем переменные в шаблон:
 
-```
+```php
 <?php
-return
-function() {
+return function() {
     $this->assign('test', 123);
 }
 ```
@@ -140,7 +139,7 @@ function() {
 
 Как и при работе с обычными контроллерами, мы можем использовать пакет [Messages](https://github.com/bluzphp/framework/wiki/Messages):
 
-```
+```php
 <?php
 return
 function() {
@@ -156,16 +155,16 @@ Bluz-Notify: {"error":["Error Text"],"success":["Success Text"],"notice":["Notic
 ```
 
 Можно принудительно перезагрузить текущую страницу:
-```
+```php
 <?php
 return
 function() {
     $this->reload():
 }
 ```
-За это будет отвечать заголовок `Bluz-Reload`:
+За это будет отвечать заголовок `Bluz-Redirect`:
 ```
-Bluz-Reload: true
+Bluz-Redirect: http://my.current.location
 ```
 
 Или отправить куда-нибудь:
