@@ -9,13 +9,13 @@
 ## Использование
 В довесок к Twiter Boostrap и RequireJS в системе есть еще несколько полезных вещей, о которых стоит помнить.
 
-### Confirm диалог
+### Confirm dialog
 Ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут (либо сообщение по умолчанию `Are you sure?`):
 ```
 <a class="confirm" href="/cache/clean" data-confirm="Are you want clean the cache?">Clean cache!</a>
 ```
 
-### AJAX ссылки
+### AJAX links
 Ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest:
 ```
 <a class="ajax" href="/ping">Click Me!</a>
@@ -40,7 +40,7 @@ $('#ping')
 </script>
 ```
 
-### AJAX формы
+### AJAX form
 Форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в `action` URL:
 ```
 <form class="ajax" action="/save/" method="post">
@@ -58,7 +58,7 @@ $('#ping')
 * `success.form.bluz` - при удачной отправки формы
 * `error.form.bluz` - при ошибке в отправке формы (вернулся ответ в котором есть `errors`), это возможно  при проверке данных
 
-### Загрузка HTML AJAX'ом
+### AJAX load
 
 Клик по элементу с классом `load` подгружает HTML контент со страницы указанной в атрибуте `href` или `data-ajax-source` в элемент по селектору указанному в атрибуте `data-ajax-target` (обязательный атрибут):
 
@@ -93,7 +93,7 @@ $('#ping')
 * `shown.bluz.modal` - при наступлении события `shown.bs.modal` у созданного модального окна
 * `hidden.bluz.modal` - при наступлении события `hidden.bs.modal` у созданного модального окна
 
-### Подсказки
+### Tooltips
 Автоматическая инициализация [Tooltips](http://getbootstrap.com/javascript/#tooltips) для элементов с классом `bluz-tooltip`:
 
 ```
