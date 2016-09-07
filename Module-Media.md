@@ -14,3 +14,24 @@ return array(
 ```
 
 ## Использование
+> На данный момент реализована работа только с изображениями.
+
+Для подключения менеджера картинок можно использовать следующий:
+
+```php
+<a id="upload" href="<?=$this->url('media', 'manager')?>" class="thumbnail dialog">Choose or upload image</a>
+```
+
+При клике по данной ссылке будет открыт диалог загрузки/выбора изображения из тех, что доступны пользователю. Если в появившемся менеджере кликнуть на картинку, то сработает событие "push.data.bluz", где в качестве данных будет передаваться объект `Application\Media\Row`:
+
+```js
+    require(['jquery'], function($) {
+        $('a.thumbnail').on('push.data.bluz', function(event, data) {
+            // send to server for update avatar
+            // all information about image inside data
+            console.log(data);
+            // hide modal dialog
+            $(this).data('modal').modal('hide');
+        });
+    });
+```
