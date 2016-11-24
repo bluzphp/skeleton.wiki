@@ -11,7 +11,6 @@
 Кроме административной части, есть ещё и способы получения информации из других модулей:
 
 ```php
-<?php
 use Application\Options;
 
 Options\Table::get('example');
@@ -22,7 +21,6 @@ Options\Table::remove('example');
 ## TODO TBD
 Быстрый способ получения настроек из других модулей, возможно как помощник для приложения
 ```php
-<?php
 // controller + application helper
 $this->option('price', 0);
 ```
