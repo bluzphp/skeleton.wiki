@@ -53,7 +53,6 @@ composer.json<br/>
  * `type` - должен быть `bluz-module`, иначе плагин его проигнорирует 
 
 ### Модули доступные для установки
--------------------------
 * [bluzphp/module-options](https://github.com/bluzphp/module-options)
 * [bluzphp/module-categories](https://github.com/bluzphp/module-categories)
 * [bluzphp/module-media](https://github.com/bluzphp/module-media)
