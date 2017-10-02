@@ -68,7 +68,7 @@ $('#ping')
 
 ```html
 <button class="load" data-source="/get/five" data-ajax-target="#load">Five!</button>
-<div id="load">...</load>
+<div id="load">...</div>
 ```
 
 Опции:
