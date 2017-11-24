@@ -5,7 +5,7 @@
 
 Так же в системе используется RequireJS для организации AMD.
 
-На данный момент, пакетный менеджер для JS зависимостей не используется, но в конфигурации `composer.json` указаны ссылки на дистрибутивы данных библиотек, и они скачиваются автоматически при вызове `composer install` или `composer update`.
+На данный момент, пакетный менеджер для JS зависимостей не используется, но в конфигурации `composer.json` указаны ссылки на дистрибутивы используемых библиотек, и они устанавливаются автоматически при вызове `composer create-project bluzphp/skeleton`, при вызове `composer install` или `composer update` все библиотеки будут скачаны в папку `vendor/public`.
 
 ## Настройки
 Настройки RequireJS находятся в файле `public/js/config.js`
@@ -14,29 +14,29 @@
 В довесок к Twiter Boostrap и RequireJS в системе есть еще несколько полезных вещей, о которых стоит помнить.
 
 ### Confirm dialog
-Ссылка с классом `confirm` запросит подтверждение перехода по указанному URL, в качестве текста будет использоваться `data-confirm` атрибут (либо сообщение по умолчанию `Are you sure?`):
+Элемент с `data-confirm` при клике по нему запросит подтверждение действия, в качестве текста будет использоваться значение `data-confirm` либо сообщение по умолчанию `Are you sure?`:
 ```html
-<a class="confirm" href="/cache/clean" data-confirm="Are you want clean the cache?">Clean cache!</a>
+<a href="/cache/clean" data-confirm="Are you want clean the cache?">Clean cache!</a>
 ```
 
 ### AJAX links
-Ссылка с классом `ajax` будет стучаться по указанному URL посредством XMLHttpRequest:
+Ссылка с атрибутом `data-ajax` будет стучаться по указанному URL посредством XMLHttpRequest:
 ```html
-<a class="ajax" href="/ping">Click Me!</a>
+<a data-ajax href="/ping">Click Me!</a>
 ```
 
 Так же существуют следующие возможности:
 * добавить данные для передачи на заданный URL используя `data` атрибуты (т.е. `data-id="2"` эквивалентно `?id=2`)
 * указать метод доставки, используя атрибут `data-ajax-method`, по умолчанию - POST
 * указать тип ожидаемых данных - `data-ajax-type`, по умолчанию - JSON
-* совместить с классом "confirm"
+* совместить с диалогом `data-confirm`
 
 События:
 * `success.ajax.bluz` - при удачном завершении AJAX запроса
 * `error.ajax.bluz` - при ошибке в AJAX запросе
 
 ```html
-<a id="ping" class="ajax confirm" href="/ping">Click Me!</a>
+<a id="ping" data-ajax data-confirm href="/ping">Click Me!</a>
 <script>
 $('#ping')
   .on('success.ajax.bluz', function() { console.log("OK") })
@@ -45,7 +45,7 @@ $('#ping')
 ```
 
 ### AJAX form
-Форма с классом `ajax` будет отправлена посредством XMLHttpRequest по указанному в `action` URL:
+Форма с атрибутом `data-ajax` будет отправлена посредством XMLHttpRequest по указанному в `action` URL:
 ```html
 <form class="ajax" action="/save/" method="post">
    ...
@@ -64,10 +64,10 @@ $('#ping')
 
 ### AJAX load
 
-Клик по элементу с классом `load` подгружает HTML контент со страницы указанной в атрибуте `href` или `data-ajax-source` в элемент по селектору указанному в атрибуте `data-ajax-target` (обязательный атрибут):
+Клик по ссылке или кнопке с атрибутом `data-ajax-load` подгружает HTML контент со страницы указанной в атрибуте `href` или `data-ajax-load` в элемент по селектору указанному в атрибуте `data-ajax-target` (обязательный атрибут):
 
 ```html
-<button class="load" data-source="/get/five" data-ajax-target="#load">Five!</button>
+<button data-ajax-load="/get/five" data-ajax-target="#load">Five!</button>
 <div id="load">...</div>
 ```
 
@@ -80,16 +80,16 @@ $('#ping')
 * `error.ajax.bluz` - при ошибке в AJAX запросе
 
 ### Modal dialog
-Элемент с классом `dialog` открывает [модальный диалог](http://getbootstrap.com/javascript/#modals), контент которого в формате HTML будет доставлен посредством XMLHttpRequest:
+Элемент атрибутом `data-ajax-dialog` открывает [модальный диалог](https://getbootstrap.com/docs/4.0/components/modal/), контент которого в формате HTML будет доставлен посредством XMLHttpRequest:
 
 ```html
-<a class="dialog" href="/dialog">Click Me!</a>
+<a data-ajax-dialog href="/dialog">Click Me!</a>
 ```
 
 Опции:
 * добавить данные для передачи на заданный URL используя `data` атрибуты
 * указать метод доставки - `data-ajax-method`
-* задать стиль модального окна - `data-modal-style`
+* задать стиль модального окна - ` data-modal-style="modal-lg"`
 
 События:
 * `success.ajax.bluz` - при удачном завершении AJAX запроса
@@ -98,10 +98,10 @@ $('#ping')
 * `hidden.bluz.modal` - при наступлении события `hidden.bs.modal` у созданного модального окна
 
 ### Tooltips
-Автоматическая инициализация [Tooltips](http://getbootstrap.com/javascript/#tooltips) для элементов с классом `bluz-tooltip`:
+Автоматическая инициализация [Tooltips](http://getbootstrap.com/javascript/#tooltips) для элементов с `data-toggle="tooltip"`:
 
 ```html
-<a href="#" class="bluz-tooltip" data-toggle="tooltip" title="User Role">Username</a>
+<a href="#" data-toggle="tooltip" title="User Role">Username</a>
 ```
 
 ### Image Preview
