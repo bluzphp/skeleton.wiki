@@ -97,6 +97,18 @@ $('#ping')
 * `shown.bluz.modal` - при наступлении события `shown.bs.modal` у созданного модального окна
 * `hidden.bluz.modal` - при наступлении события `hidden.bs.modal` у созданного модального окна
 
+### Autocomplete
+
+```html
+<input type="text" class="form-control" name="login" value="admin"
+       data-ajax-load="/users/search"
+       data-ajax-target="#userId"
+       data-ajax-item-id="id"
+       data-ajax-item-label="login"
+       autocomplete="off" required />
+<input type="hidden" id="userId" name="userId" value=""/>
+```
+
 ### Tooltips
 Автоматическая инициализация [Tooltips](http://getbootstrap.com/javascript/#tooltips) для элементов с `data-toggle="tooltip"`:
 
@@ -105,18 +117,18 @@ $('#ping')
 ```
 
 ### Image Preview
-Для ссылок с классом `bluz-preview`, где `href` указывает на полноразмерную картинку реализован просмотр картинок:
+Для ссылок с атрибутом `data-ajax-preview`, где `href` указывает на полноразмерную картинку реализован просмотр картинок:
 
 ```html
-<a href="/uploads/123.jpg" class="thumbnail bluz-preview">
+<a href="/uploads/123.jpg" data-ajax-preview>
    <img src="/uploads/123-small.jpg" class="img-polaroid"/>
 </a>
 ```
 
-Для картинок для `img` с классом `bluz-preview`, где `data-preview` указывает на полноразмерную картинку:
+Аналогично, для элементов с атрибутом `data-ajax-preview`, где атрибут указывает на полноразмерную картинку:
 
 ```html
-<img src="/uploads/123-small.jpg" class="img-polaroid bluz-preview" data-preview="/uploads/123.jpg"/>
+<img src="/uploads/123-small.jpg" data-ajax-preview="/uploads/123.jpg"/>
 ```
 
 ## Серверная часть
