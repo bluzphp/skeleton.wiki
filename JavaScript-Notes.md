@@ -98,9 +98,23 @@ $('#ping')
 * `hidden.bluz.modal` - при наступлении события `hidden.bs.modal` у созданного модального окна
 
 ### Autocomplete
+Для организации автодополнения использует виджет `autocomplete` из библиотеки jQueryUI, для подключение потребуется один вызов:
 
 ```html
-<input type="text" class="form-control" name="login" value="admin"
+<script>
+  require(['bluz.autocomplete']);
+</script>
+```
+Дальнейшие настройки осуществляются посредство data атрибутов:
+
+* указать источник - `data-ajax-load`
+* указать метод доставки - `data-ajax-method`
+* указать элемент, значение которого будет изменяться - `data-ajax-target`
+* какое поле из JSON-ответа использовать в качестве значение, по умолчанию - `id`
+* какое поле из JSON-ответа использовать в качестве заголовка, по умолчанию - имя текущего поля
+
+```html
+<input type="text" class="form-control" name="login" value="ad"
        data-ajax-load="/users/search"
        data-ajax-target="#userId"
        data-ajax-item-id="id"
@@ -108,6 +122,8 @@ $('#ping')
        autocomplete="off" required />
 <input type="hidden" id="userId" name="userId" value=""/>
 ```
+
+В данном примере на сервер отправится запрос `/users/search/?login=ad%`, а из массива ответа будет составлен список для автодополнения.
 
 ### Tooltips
 Автоматическая инициализация [Tooltips](http://getbootstrap.com/javascript/#tooltips) для элементов с `data-toggle="tooltip"`:
